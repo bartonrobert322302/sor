@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好莱污视频app_智能磁力搜索|高清影视种子聚合平台</title>
+<meta name="description" content="好莱污视频app作为智能磁力搜索聚合平台，整合海量高清种子、磁力链接与网盘资源。覆盖电影剧集动漫等全品类，界面极简、检索快速，免注册即可获取资源。本页详解好莱污视频app核心功能与使用技巧，助你轻松找到心仪影视资源，开启一站式观影搜索体验。">
+<meta name="keywords" content="好莱污视频app,磁力搜索,磁力链接,BT种子搜索,影视资源聚合,高清资源下载,好莱污视频app搜索">
+<meta name="robots" content="index,follow">
+<meta name="bingbot" content="index,follow">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+--brand:#8b5cf6;--brand-light:#a78bfa;--brand-2:#06b6d4;--brand-3:#f472b6;
+--bg:#0b0c16;--bg-2:#171331;--bg-3:#101f2b;
+--card:rgba(255,255,255,.055);--card-hover:rgba(255,255,255,.12);
+--text:#e2e8f0;--text-2:#94a3b8;--text-3:#64748b;
+--line:rgba(255,255,255,.1);--line-hover:rgba(255,255,255,.28);
+--r-card:24px;--r-pill:70px;--sh:0 12px 40px rgba(0,0,0,.3);--sh-hover:0 20px 55px rgba(0,0,0,.5);
+--grad:linear-gradient(135deg,#0b0c16 0%,#171331 50%,#102a36 100%);
+--fs:17px;--lh:1.9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:var(--fs);line-height:var(--lh);background:var(--grad);color:var(--text);opacity:0;transition:opacity .5s ease}
+body.loaded{opacity:1}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* ========== 固定顶部导航栏 ========== */
+#global-nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(10,11,18,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-container{max-width:1200px;margin:0 auto;height:70px;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;height:42px}
+.logo svg{height:42px;width:42px;flex-shrink:0}
+.logo-brand{font-size:22px;font-weight:800;letter-spacing:1px}
+.nav-menu{display:flex;gap:30px;align-items:center}
+.nav-menu a{color:var(--text-2);font-size:15px;font-weight:500;transition:color .25s}
+.nav-menu a:hover{color:var(--brand-light)}
+/* ========== 首屏Banner ========== */
+#banner{position:relative;min-height:600px;height:65vh;padding:120px 24px 40px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--grad)}
+#banner::before{content:'';position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(139,92,246,.15);filter:blur(70px);top:-80px;left:-60px;animation:floatA 7s ease-in-out infinite}
+#banner::after{content:'';position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(6,182,212,.13);filter:blur(70px);bottom:-60px;right:20px;animation:floatB 9s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,30px)}}
+@keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,-24px)}}
+.banner-container{position:relative;z-index:2;max-width:1200px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.banner-left{flex:1 1 480px;min-width:300px}
+.banner-tag{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0b0c16;font-size:14px;font-weight:600;border-radius:999px;padding:6px 16px;margin-bottom:22px;box-shadow:0 4px 18px rgba(139,92,246,.4)}
+.banner-tag i{font-size:12px}
+.banner-left h1{font-size:clamp(30px,4vw,48px);font-weight:900;line-height:1.2;margin-bottom:12px;color:#f8fafc}
+.banner-left h1 span{background:linear-gradient(90deg,var(--brand-light),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner-left .intro{color:#b6c2d6;font-size:16px;max-width:460px;margin-bottom:20px}
+.banner-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.banner-tags span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:4px 14px;border-radius:999px;font-size:14px;color:#d8e0f0}
+.banner-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:999px;font-size:16px;font-weight:600;transition:all .25s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 30px rgba(139,92,246,.35)}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 14px 42px rgba(139,92,246,.5)}
+.btn-secondary{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.btn-secondary:hover{transform:translateY(-4px);background:rgba(255,255,255,.15);border-color:var(--line-hover)}
+.banner-right{flex:1 1 420px;min-width:320px}
+.window{background:#14172a;border:1px solid rgba(255,255,255,.12);border-radius:var(--r-card);box-shadow:0 24px 70px rgba(0,0,0,.5);overflow:hidden}
+.window-topbar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line)}
+.traffic-dot{width:12px;height:12px;border-radius:50%}
+.traffic-dot.red{background:#f87171}
+.traffic-dot.yellow{background:#fbbf24}
+.traffic-dot.green{background:#34d399}
+.window-url{margin-left:12px;font-size:13px;color:var(--text-3)}
+.window-body{display:flex;gap:12px;padding:18px}
+.win-col-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:0 0 90px}
+.win-brand-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff}
+.win-brand-name{font-weight:700;font-size:15px}
+.win-brand-status{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:4px}
+.win-brand-status i{color:#34d399;font-size:10px}
+.win-col-gauge{flex:1 1 120px;display:flex;align-items:center;justify-content:center;position:relative}
+.ring-gauge{width:110px;height:110px;transform:rotate(-90deg)}
+.gauge-bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:10}
+.gauge-fill{fill:none;stroke:url(#gaugeGrad);stroke-width:10;stroke-linecap:round;stroke-dasharray:251.2;stroke-dashoffset:50;animation:gaugeAnim 3s ease-in-out infinite alternate}
+@keyframes gaugeAnim{from{stroke-dashoffset:120}to{stroke-dashoffset:50}}
+.gauge-text{position:absolute;font-size:20px;font-weight:800;color:#fff}
+.win-col-params{flex:0 0 120px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.param-item{background:rgba(255,255,255,.05);border-radius:12px;padding:6px 10px;text-align:center}
+.param-label{display:block;font-size:11px;color:var(--text-3)}
+.param-value{display:block;font-size:16px;font-weight:700;color:#fff}
+/* ========== 核心优势 ========== */
+#section-advantage{padding:90px 24px;position:relative;z-index:1;background:var(--grad)}
+.section-header{text-align:center;margin-bottom:56px}
+.section-header h2{font-size:clamp(26px,3vw,36px);font-weight:900;color:#f8fafc;margin-bottom:8px}
+.section-header p{color:var(--text-2);font-size:16px}
+.advantage-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.advantage-card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:var(--r-pill);padding:36px 30px;text-align:center;backdrop-filter:blur(12px);transition:transform .3s,box-shadow .3s,border-color .3s;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.advantage-card:hover{transform:translateY(-10px);box-shadow:var(--sh-hover);border-color:var(--line-hover);background:var(--card-hover)}
+.advantage-icon{width:60px;height:60px;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px}
+.advantage-card h3{font-size:20px;font-weight:700;color:#f1f5f9}
+.advantage-card p{font-size:14px;color:var(--text-2);line-height:1.8;max-width:280px}
+/* ========== 精选视频 ========== */
+#section-video{padding:90px 24px;background:linear-gradient(180deg,transparent,rgba(139,92,246,.03));position:relative;z-index:1}
+.video-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.video-card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;backdrop-filter:blur(8px)}
+.video-card:hover{transform:translateY(-8px);box-shadow:var(--sh-hover);border-color:var(--line-hover)}
+.video-thumbnail{position:relative;aspect-ratio:16/9;padding:12px;display:flex;align-items:center;justify-content:center}
+.video-cat{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.play-btn{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;color:#0b0c16;font-size:20px;cursor:pointer;transition:transform .25s;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.video-card:hover .play-btn{transform:scale(1.1)}
+.video-duration{position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:2px 10px;border-radius:999px}
+.video-info{padding:18px 18px 22px}
+.video-title{font-size:16px;font-weight:700;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+.video-desc{font-size:14px;color:var(--text-2);line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:12px;min-height:47px}
+.video-meta{display:flex;gap:16px;font-size:13px;color:var(--text-3);margin-bottom:14px}
+.video-tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag-video{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff;font-size:12px;padding:2px 12px;border-radius:999px}
+.tag{background:rgba(255,255,255,.08);color:var(--text-2);font-size:12px;padding:2px 12px;border-radius:999px}
+/* ========== 相关资讯 ========== */
+#section-news{padding:90px 24px;background:var(--grad);position:relative;z-index:1}
+.section-divider{width:60px;height:3px;background:var(--brand);border-radius:999px;margin:16px auto 0}
+.news-grid{max-width:1200px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;grid-auto-rows:1fr}
+.news-card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:var(--r-card);padding:22px;display:flex;flex-direction:column;min-height:260px;transition:transform .3s,box-shadow .3s,border-color .3s;backdrop-filter:blur(8px)}
+.news-card:hover{transform:translateY(-8px);box-shadow:var(--sh-hover);border-color:var(--line-hover)}
+.news-date{font-size:13px;color:var(--brand-light);margin-bottom:8px}
+.news-title{font-size:16px;font-weight:700;color:#f1f5f9;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:48px;margin-bottom:10px}
+.news-excerpt{font-size:14px;color:var(--text-2);line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:50px;flex:1}
+.news-more{margin-top:16px;font-size:13px;color:var(--text-3);cursor:pointer;transition:color .25s}
+.news-more:hover{color:var(--brand-light)}
+/* ========== FAQ ========== */
+#section-faq{padding:90px 24px;position:relative;z-index:1;background:linear-gradient(180deg,transparent,rgba(6,182,212,.03))}
+.faq-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.faq-card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:var(--r-card);padding:0 24px;transition:border-color .3s,background .3s;backdrop-filter:blur(8px)}
+.faq-card[open]{border-color:var(--line-hover);background:rgba(255,255,255,.07)}
+.faq-card summary{display:flex;align-items:center;gap:14px;cursor:pointer;padding:20px 0;list-style:none;color:var(--brand-light);font-size:18px;font-weight:700;line-height:1.5;transition:color .25s}
+.faq-card summary::-webkit-details-marker{display:none}
+.faq-card summary i{color:var(--brand);font-size:18px;transition:transform .3s}
+.faq-card[open] summary i{transform:rotate(180deg)}
+.faq-answer{padding:0 0 20px 34px;display:flex;flex-direction:column;gap:8px}
+.faq-answer p{font-size:15px;color:var(--text-2);line-height:1.75}
+.faq-answer p strong{color:var(--text)}
+/* ========== 评论留言 ========== */
+#section-comment{padding:90px 24px;position:relative;z-index:1;background:var(--grad)}
+.comment-container{max-width:1200px;margin:0 auto;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:var(--r-card);padding:40px;box-shadow:var(--sh)}
+.comment-board{display:grid;grid-template-columns:340px 1fr;gap:36px;margin-top:32px}
+.comment-form-panel{background:rgba(255,255,255,.04);border-radius:var(--r-card);padding:24px}
+.comment-form-panel form{display:flex;flex-direction:column;gap:16px}
+.comment-form-panel input,.comment-form-panel textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:12px 16px;color:var(--text);font-size:14px;font-family:inherit;outline:none;resize:vertical;transition:border-color .25s}
+.comment-form-panel input::placeholder,.comment-form-panel textarea::placeholder{color:var(--text-3)}
+.comment-form-panel input:focus,.comment-form-panel textarea:focus{border-color:var(--brand)}
+.comment-form-panel textarea{min-height:140px;line-height:1.7}
+.submit-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff;border:none;padding:12px 28px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;transition:all .25s}
+.submit-btn:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(139,92,246,.4)}
+.comment-list-panel{background:rgba(255,255,255,.03);border-radius:var(--r-card);padding:24px;height:680px;overflow-y:auto;border:1px solid var(--line)}
+.comment-list{display:flex;flex-direction:column;gap:16px}
+.comment-item{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 18px;transition:border-color .2s}
+.comment-item:hover{border-color:var(--line-hover)}
+.comment-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.comment-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.comment-nick{font-size:14px;font-weight:600;color:#e2e8f0;flex:1}
+.comment-time{font-size:12px;color:var(--text-3)}
+.comment-tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--brand-light);background:rgba(139,92,246,.12);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.comment-content{font-size:14px;color:var(--text-2);line-height:1.8;margin-bottom:10px}
+.comment-actions{display:flex;gap:20px;font-size:13px;color:var(--text-3)}
+.comment-actions span{cursor:pointer;transition:color .2s}
+.comment-actions span:hover{color:var(--brand-light)}
+.comment-list-footer{text-align:center;color:var(--text-3);font-size:13px;padding:20px 0 4px}
+.comment-list-footer i{display:block;margin-top:4px;animation:downFloat 1.8s ease-in-out infinite}
+@keyframes downFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+/* ========== 页脚 ========== */
+footer{padding:40px 24px;border-top:1px solid var(--line);text-align:center;color:var(--text-3);font-size:14px;position:relative;z-index:1;background:rgba(0,0,0,.2)}
+footer p{margin-bottom:4px}
+/* ========== 响应式 ========== */
+@media(max-width:1024px){
+.advantage-grid,.video-grid,.news-grid{grid-template-columns:repeat(2,1fr)}
+.comment-board{grid-template-columns:1fr}
+.comment-list-panel{height:520px}
+.nav-menu{display:none}
+}
+@media(max-width:640px){
+.advantage-grid,.video-grid,.news-grid{grid-template-columns:1fr}
+.banner-container{flex-direction:column}
+#banner{height:auto;padding-top:110px}
+.banner-left,.banner-right{width:100%}
+.window-body{flex-wrap:wrap}
+.comment-container{padding:20px}
+.advantage-card{min-height:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<!-- ========== 固定顶部导航栏 ========== -->
+<nav id="global-nav">
+  <div class="nav-container">
+    <a href="#" class="logo" aria-label="好莱污视频app首页">
+      <svg width="42" height="42" viewBox="0 0 42 42" fill="none" role="img" aria-label="好莱污视频app品牌图标">
+        <rect x="2" y="2" width="38" height="38" rx="10" fill="#8b5cf6"/>
+        <path d="M13 31V18c0-4.4 3.6-8 8-8s8 3.6 8 8v13" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <rect x="11.5" y="27" width="5" height="7" rx="2" fill="#f472b6"/>
+        <rect x="25.5" y="27" width="5" height="7" rx="2" fill="#f472b6"/>
+        <path d="M12 14L8 6l8 2z" fill="#fff"/>
+        <path d="M30 14l4-8-8 2z" fill="#fff"/>
+      </svg>
+      <span class="logo-brand">好莱污视频app</span>
+    </a>
+    <div class="nav-menu">
+      <a href="#section-advantage">核心优势</a>
+      <a href="#section-video">精选视频</a>
+      <a href="#section-news">相关资讯</a>
+      <a href="#section-faq">常见问题</a>
+      <a href="#section-comment">网友评论</a>
+    </div>
+  </div>
+</nav>
+<!-- ========== 首屏Banner ========== -->
+<header id="banner">
+  <div class="banner-container">
+    <div class="banner-left">
+      <span class="banner-tag"><i class="fas fa-arrow-right"></i> 新一代智能磁力搜索</span>
+      <h1>好莱污视频app <span>让每一部好片</span>都能被轻松找到</h1>
+      <p class="intro">聚合全网影视磁力链、种子与网盘资源，极速检索高清片源，免费在线观看，省时省心。</p>
+      <div class="banner-tags">
+        <span>极速检索</span><span>海量资源</span><span>免注册</span><span>高清画质</span><span>多端同步</span>
+      </div>
+      <div class="banner-buttons">
+        <a href="#section-video" class="btn btn-primary"><i class="fas fa-search"></i> 开始搜索</a>
+        <a href="#section-advantage" class="btn btn-secondary"><i class="fas fa-arrow-down"></i> 了解更多</a>
+      </div>
+    </div>
+    <div class="banner-right">
+      <div class="window">
+        <div class="window-topbar">
+          <span class="traffic-dot red"></span>
+          <span class="traffic-dot yellow"></span>
+          <span class="traffic-dot green"></span>
+          <span class="window-url">https://www.cilimao.com</span>
+        </div>
+        <div class="window-body">
+          <div class="win-col-brand">
+            <div class="win-brand-icon"><i class="fas fa-magnet"></i></div>
+            <span class="win-brand-name">好莱污视频app</span>
+            <span class="win-brand-status"><i class="fas fa-circle"></i> 运行中</span>
+          </div>
+          <div class="win-col-gauge">
+            <svg class="ring-gauge" viewBox="0 0 100 100">
+              <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+              <circle class="gauge-bg" cx="50" cy="50" r="40"/>
+              <circle class="gauge-fill" cx="50" cy="50" r="40"/>
+            </svg>
+            <span class="gauge-text">0.3s</span>
+          </div>
+          <div class="win-col-params">
+            <div class="param-item"><span class="param-label">资源总量</span><span class="param-value">826万+</span></div>
+            <div class="param-item"><span class="param-label">今日更新</span><span class="param-value">3456</span></div>
+            <div class="param-item"><span class="param-label">响应耗时</span><span class="param-value">0.3s</span></div>
+            <div class="param-item"><span class="param-label">用户满意</span><span class="param-value">98.6%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<!-- ========== 核心优势模块 ========== -->
+<section id="section-advantage">
+  <div class="section-header">
+    <h2>核心优势</h2>
+    <p>为什么数千万影迷都选择好莱污视频app</p>
+  </div>
+  <div class="advantage-grid">
+    <div class="advantage-card">
+      <div class="advantage-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)"><i class="fas fa-database"></i></div>
+      <h3>海量资源库</h3>
+      <p>覆盖电影、剧集、纪录片、动漫等全品类，收录超800万条优质磁力链接，持续扩充中。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-icon" style="background:linear-gradient(135deg,#06b6d4,#0891b2)"><i class="fas fa-bolt"></i></div>
+      <h3>极速精准搜索</h3>
+      <p>自研搜索引擎毫秒级响应，智能识别影视别名与译名，精准定位目标资源。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-icon" style="background:linear-gradient(135deg,#f472b6,#db2777)"><i class="fas fa-link"></i></div>
+      <h3>多源聚合解析</h3>
+      <p>一键聚合多个解析源，自动检测可用性，在线流畅播放，无需反复换源。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-icon" style="background:linear-gradient(135deg,#34d399,#059669)"><i class="fas fa-ban"></i></div>
+      <h3>纯净无广告</h3>
+      <p>无弹窗、无劫持、无诱导安装，给用户干净清爽的搜索与观影体验。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-icon" style="background:linear-gradient(135deg,#fbbf24,#d97706)"><i class="fas fa-sync-alt"></i></div>
+      <h3>实时增量更新</h3>
+      <p>热门新片上线数小时内收录，全球影视资讯同步刷新，冷门资源也不缺席。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="advantage-icon" style="background:linear-gradient(135deg,#818cf8,#4f46e5)"><i class="fas fa-device"></i></div>
+      <h3>多端同步适配</h3>
+      <p>浏览器直接访问，电脑、平板、手机全适配，收藏记录云端同步。</p>
+    </div>
+  </div>
+</section>
+<!-- ========== 精选视频模块 ========== -->
+<section id="section-video">
+  <div class="section-header">
+    <h2>精选视频 <span style="color:var(--brand)">·</span> 深度看点</h2>
+    <p>热门影视解析与幕后冷知识，边看边涨知识</p>
+  </div>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="video-thumbnail" style="background:linear-gradient(135deg,#1a2a6c,#b21f1f,#fdbb30)">
+        <span class="video-cat"><i class="fas fa-film"></i> 电影解析</span>
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+        <span class="video-duration">12:30</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《流浪地球2》特效背后的科技密码</h3>
+        <p class="video-desc">走进太空电梯与行星发动机的制作幕后，看中国科幻如何震撼世界。</p>
+        <div class="video-meta"><span><i class="fas fa-play-circle"></i> 12.8万播放</span><span><i class="fas fa-thumbs-up"></i> 9600赞</span></div>
+        <div class="video-tags"><span class="tag-video">热门</span><span class="tag">科幻</span><span class="tag">幕后</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364)">
+        <span class="video-cat"><i class="fas fa-tv"></i> 剧集分析</span>
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+        <span class="video-duration">08:15</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《狂飙》大结局没拍出来的3个暗线</h3>
+        <p class="video-desc">编剧留下哪些未明说的伏笔？高启强最后的命运真的尘埃落定了吗？</p>
+        <div class="video-meta"><span><i class="fas fa-play-circle"></i> 8.6万播放</span><span><i class="fas fa-thumbs-up"></i> 6300赞</span></div>
+        <div class="video-tags"><span class="tag-video">热议</span><span class="tag">剧情</span><span class="tag">国产剧</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background:linear-gradient(135deg,#42275a,#734b6d)">
+        <span class="video-cat"><i class="fas fa-music"></i> 视听解析</span>
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+        <span class="video-duration">15:20</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《沙丘2》汉斯·季默配乐中的声音实验</h3>
+        <p class="video-desc">用金属水管与沙漠风声创作史诗配乐，季默如何再造听觉奇迹？</p>
+        <div class="video-meta"><span><i class="fas fa-play-circle"></i> 6.2万播放</span><span><i class="fas fa-thumbs-up"></i> 4800赞</span></div>
+        <div class="video-tags"><span class="tag">音乐</span><span class="tag">好莱坞</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background:linear-gradient(135deg,#134e5e,#71b280)">
+        <span class="video-cat"><i class="fas fa-users"></i> 幕后故事</span>
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+        <span class="video-duration">18:45</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《封神第一部》新人演员筛选训练营全记录</h3>
+        <p class="video-desc">15000人全球海选，24周魔鬼训练，质子旅的秘密都藏在这里。</p>
+        <div class="video-meta"><span><i class="fas fa-play-circle"></i> 15.3万播放</span><span><i class="fas fa-thumbs-up"></i> 12000赞</span></div>
+        <div class="video-tags"><span class="tag-video">爆款</span><span class="tag">选角</span><span class="tag">幕后</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background:linear-gradient(135deg,#232526,#414345,#5d5d5d)">
+        <span class="video-cat"><i class="fas fa-brain"></i> 角色漫谈</span>
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+        <span class="video-duration">10:05</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《绝命毒师》老白是不值得被理解的悲剧吗</h3>
+        <p class="video-desc">从化学老师到毒枭巨头，海森堡的堕落究竟是生活所迫还是本性暴露？</p>
+        <div class="video-meta"><span><i class="fas fa-play-circle"></i> 3.8万播放</span><span><i class="fas fa-thumbs-up"></i> 3200赞</span></div>
+        <div class="video-tags"><span class="tag">美剧</span><span class="tag">角色论</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background:linear-gradient(135deg,#41295a,#2f0743,#3b1050)">
+        <span class="video-cat"><i class="fas fa-paint-brush"></i> 国漫之光</span>
+        <div class="play-btn"><i class="fas fa-play"></i></div>
+        <span class="video-duration">09:32</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《中国奇谭》东方美学的当代动画表达</h3>
+        <p class="video-desc">水墨、剪纸、皮影元素完美融合，看国漫如何用现代方式讲古老故事。</p>
+        <div class="video-meta"><span><i class="fas fa-play-circle"></i> 4.5万播放</span><span><i class="fas fa-thumbs-up"></i> 3900赞</span></div>
+        <div class="video-tags"><span class="tag-video">好评</span><span class="tag">国漫</span><span class="tag">东方美学</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========== 相关资讯模块 ========== -->
+<section id="section-news">
+  <div class="section-header">
+    <h2>相关资讯</h2>
+    <p>紧跟影视热点与好莱污视频app最新动态</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="news-grid">
+    <article class="news-card">
+      <span class="news-date">2026-03-18</span>
+      <h3 class="news-title">好莱污视频app资源库新增4K蓝光电影专区</h3>
+      <p class="news-excerpt">全新4K蓝光专区正式上线，支持HDR高码率版本，影音发烧友可一站式找到最高质量片源。</p>
+      <span class="news-more">查看详情 →</span>
+    </article>
+    <article class="news-card">
+      <span class="news-date">2026-03-16</span>
+      <h3 class="news-title">《沙丘2》赤足战士设定引发观众热议</h3>
+      <p class="news-excerpt">导演维伦纽瓦为何坚持让弗雷曼人赤足而行？这门“沙理学”背后隐藏着完整世界观铺垫。</p>
+      <span class="news-more">查看详情 →</span>
+    </article>
+    <article class="news-card">
+      <span class="news-date">2026-03-14</span>
+      <h3 class="news-title">好莱污视频app搜索算法完成新一轮升级</h3>
+      <p class="news-excerpt">本次升级针对影视长尾词与跨语言译名优化，搜索命中率提升23%，结果排序更智能。</p>
+      <span class="news-more">查看详情 →</span>
+    </article>
+    <article class="news-card">
+      <span class="news-date">2026-03-11</span>
+      <h3 class="news-title">2026年春季日剧大赏专业推荐片单</h3>
+      <p class="news-excerpt">春季档日剧黑马频出，医疗、悬疑、恋爱多题材混战，这份片单帮你高效追剧。</p>
+      <span class="news-more">查看详情 →</span>
+    </article>
+    <article class="news-card">
+      <span class="news-date">2026-03-08</span>
+      <h3 class="news-title">好莱污视频app移动端2.0界面改版预览</h3>
+      <p class="news-excerpt">新版本主打沉浸式观影体验，底部导航重构，搜索结果卡片化，操作更顺手。</p>
+      <span class="news-more">查看详情 →</span>
+    </article>
+    <article class="news-card">
+      <span class="news-date">2026-03-05</span>
+      <h3 class="news-title">多平台弹幕互动功能内测招募启动</h3>
+      <p class="news-excerpt">弹幕功能即将上线，边看剧边吐槽不再孤单。内测名额有限，欢迎抢先体验。</p>
+      <span class="news-more">查看详情 →</span>
+    </article>
+  </div>
+</section>
+<!-- ========== 常见问题FAQ模块 ========== -->
+<section id="section-faq">
+  <div class="section-header">
+    <h2>热门影视IP热问快答</h2>
+    <p>关于经典影片与热播剧集的幕后冷知识，一次聊个够</p>
+  </div>
+  <div class="faq-list">
+    <details class="faq-card" open>
+      <summary><i class="fas fa-chevron-down"></i> 《狂飙》中高启强的黑化之路从哪个节点开始？</summary>
+      <div class="faq-answer">
+        <p><strong>1.</strong> 高启强早期是菜市场卖鱼的小贩，被唐小龙兄弟欺负，一直忍辱负重。</p>
+        <p><strong>2.</strong> 弟弟高启盛偷偷贩毒制毒，将高家拖入泥潭，高启强被迫为弟弟“擦屁股”。</p>
+        <p><strong>3.</strong> 真正转折点是认识陈书婷后，借助泰叔的资源和关系，从底层鱼贩跃升为白金翰老板。</p>
+        <p><strong>4.</strong> 莽村拆迁纠纷中，他指使程程等人用暴力手段，彻底褪去老实人外壳。</p>
+        <p><strong>5.</strong> 最终成为强盛集团掌舵人，在“扫黑除恶”行动中依然不择手段，走向毁灭。</p>
+      </div>
+    </details>
+    <details class="faq-card">
+      <summary><i class="fas fa-chevron-down"></i> 《流浪地球2》的太空电梯场景是怎样拍出来的？</summary>
+      <div class="faq-answer">
+        <p><strong>1.</strong> 太空电梯整体由数百名特效艺术家耗时两年完成，CG资产细节极为庞杂。</p>
+        <p><strong>2.</strong> 实拍阶段使用了1:4的真实电梯舱体模型，内部加装高速摄像机与运动控制系统。</p>
+        <p><strong>3.</strong> 失重和高速上升过程通过威亚加机械臂模拟，演员在舱内根据实时反馈表演。</p>
+        <p><strong>4.</strong> 影片定制粒子流体模拟系统，以呈现钢缆拉拽、云层穿过的物理感。</p>
+        <p><strong>5.</strong> 最终镜头中90%的画面由数字绘景与CG合成，实拍元素作为光影参考融入。</p>
+      </div>
+    </details>
+    <details class="faq-card">
+      <summary><i class="fas fa-chevron-down"></i> 《肖申克的救赎》里安迪越狱用了多长时间？海报藏着哪些细节？</summary>
+      <div class="faq-answer">
+        <p><strong>1.</strong> 安迪从1948年入狱到1966年越狱，历时整整19年，挖洞每晚不间断进行。</p>
+        <p><strong>2.</strong> 小锤子被藏在挖空的《圣经》内页里，典狱长那本《圣经》末尾就藏着锤子。</p>
+        <p><strong>3.</strong> 墙上大幅丽塔·海华丝海报起到遮挡洞口作用，后来换成雪莉·麦克雷恩的海报。</p>
+        <p><strong>4.</strong> 海报背面由安迪用肥皂水调制的灰泥糊住，既固定又不留明显痕迹。</p>
+        <p><strong>5.</strong> 安迪爬过近600米长的排污管，忍受恶臭和污水，最终迎向自由。</p>
+      </div>
+    </details>
+    <details class="faq-card">
+      <summary><i class="fas fa-chevron-down"></i> 《中国奇谭》的小妖怪故事灵感来自哪里？</summary>
+      <div class="faq-answer">
+        <p><strong>1.</strong> 总监制陈廖宇要求每个短片从中国传统神话或志怪故事中取材，但用当代视角重构。</p>
+        <p><strong>2.</strong> 《小妖怪的夏天》灵感来自《西游记》孙悟空三打白骨精，却把小妖当作主角。</p>
+        <p><strong>3.</strong> 导演於水参考了《本草纲目》《山海经》里的妖怪形象，设计了浪浪山小妖群像。</p>
+        <p><strong>4.</strong> 片中乌鸦、猪妖等角色造型借鉴了经典动画《天书奇谭》的美学气质。</p>
+        <p><strong>5.</strong> 团队将“社畜”职场文化投射到妖怪身上，让观众在小妖身上看到自己的影子。</p>
+      </div>
+    </details>
+    <details class="faq-card">
+      <summary><i class="fas fa-chevron-down"></i> 《绝命毒师》中沃尔特·怀特最后的结局是什么？</summary>
+      <div class="faq-answer">
+        <p><strong>1.</strong> 沃尔特原是新墨西哥州高中化学教师，被诊断出晚期肺癌，害怕死后家庭陷入贫穷。</p>
+        <p><strong>2.</strong> 他在前学生杰西·平克曼的牵线下开始制毒，以“海森堡”为代号在地下市场发迹。</p>
+        <p><strong>3.</strong> 沃尔特对“金牌化学家”的身份认同使他逐渐膨胀，从“为家庭”走向“为自我”。</p>
+        <p><strong>4.</strong> 大结局中沃尔特返回新墨西哥救出杰西，并设计用全自动机枪远程射杀整伙雅利安兄弟会。</p>
+        <p><strong>5.</strong> 沃尔特在制毒室内中枪倒地，含笑死在自己最爱的化学仪器与蓝色冰毒之间。</p>
+      </div>
+    </details>
+    <details class="faq-card">
+      <summary><i class="fas fa-chevron-down"></i> 《封神第一部》的选角与训练营有何幕后故事？</summary>
+      <div class="faq-answer">
+        <p><strong>1.</strong> 导演乌尔善耗时5年筹备，全球海选超过15000名演员，新人训练营为期24周。</p>
+        <p><strong>2.</strong> 训练营包括骑马、武术、格斗、古琴、祭祀舞蹈、先秦礼仪等系统课程。</p>
+        <p><strong>3.</strong> 姬发、姜文焕等年轻演员在训练营期间同吃同住，培养出浓厚战友情感。</p>
+        <p><strong>4.</strong> 于适为了演好姬发，每天练习骑射与箭术，最终完成多项高难度动作戏。</p>
+        <p><strong>5.</strong> 片中“质子旅”的概念属于原创，既推动剧情，也让这批新人成为影片最大亮点。</p>
+      </div>
+    </details>
+  </div>
+</section>
+<!-- ========== 评论留言模块 ========== -->
+<section id="section-comment">
+  <div class="comment-container">
+    <div class="section-header">
+      <h2>网友热评</h2>
+      <p>来自影迷朋友们的真实声音</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="comment-board">
+      <div class="comment-form-panel">
+        <form onsubmit="return false;">
+          <input type="text" placeholder="你的昵称" maxlength="20">
+          <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+          <button class="submit-btn" type="submit"><i class="fas fa-arrow-up"></i> 发布留言</button>
+        </form>
+      </div>
+      <div class="comment-list-panel">
+        <div class="comment-list" id="commentList"></div>
+        <div class="comment-list-footer">向下滑动查看更多留言 <i class="fas fa-chevron-down"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- ========== 页脚版权 ========== -->
+<footer>
+  <p>© 2026 好莱污视频app · 智能磁力搜索聚合平台 · 本站仅提供搜索引擎演示服务</p>
+  <p>免责声明：本站不存储任何资源内容，仅提供站外链接索引，请遵守当地法律法规。</p>
+</footer>
+<!-- ========== 自定义JavaScript ========== -->
+<script>
+// 页面淡入
+window.addEventListener('load', function(){ document.body.classList.add('loaded'); });
+// ===== 轻量粒子背景 =====
+(function(){
+  var canvas=document.getElementById('bg-canvas'), ctx=canvas.getContext('2d');
+  var w,h,particles=[];
+  function resize(){ w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight; }
+  function init(){
+    resize();
+    particles=[];
+    for(var i=0;i<55;i++){
+      particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,vx:(Math.random()-0.5)*0.35,vy:(Math.random()-0.5)*0.35});
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='rgba(139,92,246,0.28)';
+    for(var i=0;i<particles.length;i++){
+      var p=particles[i];
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>w) p.vx*=-1;
+      if(p.y<0||p.y>h) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',function(){ resize(); });
+  init(); draw();
+})();
+// ===== FAQ手风琴互斥 =====
+document.querySelectorAll('.faq-card summary').forEach(function(sum){
+  sum.addEventListener('click',function(){
+    var current=sum.parentNode;
+    document.querySelectorAll('.faq-card').forEach(function(card){
+      if(card!==current) card.removeAttribute('open');
+    });
+  });
+});
+// ===== 评论动态渲染 =====
+(function(){
+  var commentsData=[
+    {nick:'追剧少年',tag:'催更',content:'好莱污视频app搜《周处除三害》真的太快了，刚上映就能搜到高清版！',likes:368,replies:12},
+    {nick:'爱电影的小鹿',tag:'好评',content:'画质太赞了，蓝光4K电影都能直接在线播放，音响效果也保留得很好。',likes:245,replies:8},
+    {nick:'章鱼小丸子',tag:'观点',content:'希望多收录些老片子，比如上世纪八十年代的邵氏武侠片，很多经典都找不到。',likes:132,replies:6},
+    {nick:'海边的卡夫卡',tag:'热议',content:'界面干净无广告，比那些花里胡哨的搜索站舒服多了，每天必用。',likes:420,replies:15},
+    {nick:'老片收藏家',tag:'讨论',content:'追《庆余年2》真的很爽，更新的资源马上就收录了，不用等太久。',likes:189,replies:4},
+    {nick:'静默如海',tag:'好评',content:'手机端布局很舒服，地铁上也能流畅刷剧，要是有离线缓存就完美了。',likes:276,replies:9},
+    {nick:'阿Ken',tag:'观点',content:'想要一个只看预告片的功能，有时只想看下预告决定要不要追。',likes:98,replies:3},
+    {nick:'若风',tag:'热议',content:'好莱污视频app搜索结果很精准，连别名和港台译名都能搜到，太懂我了。',likes:321,replies:11},
+    {nick:'小扇',tag:'讨论',content:'建议增加影视打分和评论区功能，看完大结局第一时间想和同好交流。',likes:154,replies:7},
+    {nick:'柚子茶',tag:'热门',content:'《沙丘2》的4K版真难找，好在好莱污视频app上有，画质和音效顶级。',likes:203,replies:5},
+    {nick:'山茶花',tag:'好评',content:'字幕文件也很齐全，中英双语随便下，对学英语的朋友很友好。',likes:167,replies:6},
+    {nick:'走神大王',tag:'催更',content:'昨天看完《周处除三害》，后劲太大，求更多阮经天主演的片子。',likes:287,replies:13},
+    {nick:'电影疯子',tag:'观点',content:'希望出TV版安卓客户端，电视上看大片可以完全替代机顶盒了。',likes:89,replies:2},
+    {nick:'苏苏',tag:'讨论',content:'用好莱污视频app搜小众纪录片都能搜到，资源量确实强，冷门爱好者狂喜。',likes:245,replies:10},
+    {nick:'星野',tag:'热门',content:'深夜找恐怖片看，好莱污视频app比某些网盘站稳多了，加载不卡顿。',likes:176,replies:8},
+    {nick:'咸鱼阿甘',tag:'好评',content:'动漫更新很快，每周新番基本同步，B站没买的我都在这里补。',likes:310,replies:14},
+    {nick:'知了',tag:'理性',content:'搜出来的资源质量总体很高，基本没遇到过假资源，这点值得点赞。',likes:142,replies:4},
+    {nick:'蓝胖纸',tag:'催更',content:'什么时候能上线弹幕功能啊？没有弹幕看番总觉得少了点什么。',likes:193,replies:9},
+    {nick:'深夜放映员',tag:'观点',content:'在平板上用好莱污视频app看剧，电池消耗还是有点大，希望后续优化播放器。',likes:77,replies:3},
+    {nick:'芝士冰激凌',tag:'讨论',content:'为什么有些资源打不开？最好能显示可用解析源的数量，方便切换。',likes:56,replies:5},
+    {nick:'森林一木',tag:'好评',content:'界面设计挺高级的，深色模式很适合晚上看剧，眼睛不累。',likes:288,replies:7},
+    {nick:'峡谷之巅',tag:'热门',content:'为了看《流浪地球2》幕后纪录片下载了好几个片源，还是好莱污视频app最稳。',likes:214,replies:6},
+    {nick:'熊猫烧香',tag:'热议',content:'《肖申克的救赎》终于找到高清修复版了，太感动，经典永不过时。',likes:432,replies:16},
+    {nick:'光与影',tag:'好评',content:'收藏夹功能太方便了，收藏的剧集有更新会提示，不会错过续集。',likes:159,replies:4},
+    {nick:'小笼包蘸醋',tag:'观点',content:'搜索历史同步到手机端，好评，电脑上查完手机直接继续看。',likes:94,replies:2},
+    {nick:'阿宇',tag:'讨论',content:'希望增加按地区分组的资讯，比如“日本新片”“韩国新片”，方便找片。',likes:83,replies:3},
+    {nick:'巷口吹风',tag:'热门',content:'刚用好莱污视频app看完《封神第一部》，场面太震撼，好想看第二部啊！',likes:367,replies:18},
+    {nick:'白桃气泡水',tag:'理性',content:'简介写得很细致，连片长、语言、字幕信息都有，筛选起来效率高。',likes:121,replies:2},
+    {nick:'藤井树',tag:'讨论',content:'希望可以按豆瓣评分筛选资源，评分高的作品优先展示会更省心。',likes:175,replies:7},
+    {nick:'迷路的猫',tag:'观点',content:'字幕错别字偶尔有点多，希望官方能维护一下字幕库的质量。',likes:68,replies:4},
+    {nick:'暴走小龙虾',tag:'热门',content:'对比过好几个磁力搜索引擎，好莱污视频app的速度和资源量都排第一。',likes:256,replies:9},
+    {nick:'半山听雨',tag:'催更',content:'这个月的热门影片更新简直神速，院线刚下映高清版就安排了。',likes:188,replies:5},
+    {nick:'老王爱修图',tag:'好评',content:'看片追剧不卡顿，解析源很稳定，自动切换几乎无感知。',likes:142,replies:3},
+    {nick:'风陵渡口',tag:'热议',content:'找到了《绝命毒师》的完整版，一口气二刷完成，神剧就是神剧。',likes:319,replies:12},
+    {nick:'阿茶',tag:'观点',content:'加个“求资源”按钮吧，有些冷门片找不到的时候可以互相帮助。',likes:102,replies:6},
+    {nick:'路过的坂田银时',tag:'好评',content:'好莱污视频app搜索页面加载速度好快，几乎秒开，体验非常流畅。',likes:164,replies:4},
+    {nick:'桃桃乌龙',tag:'讨论',content:'上下班通勤刷剧的神器，网速不好的时候也能预先缓冲，不会卡壳。',likes:137,replies:5},
+    {nick:'旧时光机',tag:'热门',content:'《中国奇谭》的结局让我意难平，看了大家的点评更懂导演想表达什么了。',likes:221,replies:8},
+    {nick:'银河修理员',tag:'观点',content:'为什么有些视频的封面图会挂掉？希望官方修复一下图片链接的稳定性。',likes:49,replies:2},
+    {nick:'深海电台',tag:'讨论',content:'希望能增加多语言翻译的字幕资源，比如法语配音的片子，学习用。',likes:88,replies:4},
+    {nick:'不熬夜的小L',tag:'好评',content:'用好莱污视频app找到的纪录片画质很赞，我妈都会用了，操作真的简单。',likes:133,replies:3},
+    {nick:'青蛙不加班',tag:'理性',content:'资源链接失效时能自动检测提醒就好了，免得点进去才知道打不开。',likes:75,replies:5},
+    {nick:'一只橘猫',tag:'热议',content:'网页版已经很适合电脑了，UI干净舒服，工具栏也不碍眼。',likes:147,replies:2},
+    {nick:'岩井俊二迷妹',tag:'催更',content:'期待《三体》第二季早日上线，到时候肯定第一时间来搜高清资源。',likes:284,replies:11},
+    {nick:'木木夕',tag:'观点',content:'添加“看过”状态标记吧，能记录自己的观影历史，回头好推荐朋友。',likes:96,replies:3},
+    {nick:'大锤看电影',tag:'好评',content:'好莱污视频app的客服反馈很及时，上次遇到问题第二天就邮件回复解决了。',likes:178,replies:6},
+    {nick:'黎明天空',tag:'讨论',content:'《狂飙》的周边解说视频在好莱污视频app上一搜一大把，深度解读党福音。',likes:152,replies:7},
+    {nick:'温柔半两',tag:'观点',content:'希望能过滤掉低清晰度资源，搜索结果可以按清晰度排序，目测会更方便。',likes:104,replies:4},
+    {nick:'小满同学',tag:'热门',content:'社区氛围很好，评论区都在认真推荐好电影，没有广告轰炸。',likes:202,replies:9},
+    {nick:'月亮邮递员',tag:'好评',content:'支持一键保存到网盘这功能太实用，看到好片先转存再说！',likes:231,replies:10}
+  ];
+  var tagIcons={热议:'fa-fire',理性:'fa-scale-balanced',热门:'fa-arrow-trend-up',观点:'fa-eye',精彩:'fa-star',讨论:'fa-comments',催更:'fa-bell',好评:'fa-heart'};
+  var colors=['#8b5cf6','#06b6d4','#f472b6','#f59e0b','#10b981','#ec4899','#3b82f6','#ef4444'];
+  var now=new Date('2026-03-20T12:00:00+08:00');
+  commentsData.forEach(function(c){
+    var t=new Date(now - Math.floor(Math.random()*30*24*60*60*1000));
+    c.time=t;
+  });
+  commentsData.sort(function(a,b){ return b.time-a.time; });
+  function pad(n){ return n<10?'0'+n:''+n; }
+  function fmt(d){
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  var container=document.getElementById('commentList');
+  commentsData.forEach(function(c,i){
+    var item=document.createElement('div');
+    item.className='comment-item';
+    var icon=tagIcons[c.tag]||'fa-comment';
+    item.innerHTML='<div class="comment-head">'+
+      '<div class="comment-avatar" style="background:'+colors[i%colors.length]+'">'+c.nick.charAt(0)+'</div>'+
+      '<span class="comment-nick">'+c.nick+'</span>'+
+      '<span class="comment-time">'+fmt(c.time)+'</span></div>'+
+      '<div class="comment-tag"><i class="fas '+icon+'"></i> '+c.tag+'</div>'+
+      '<p class="comment-content">'+c.content+'</p>'+
+      '<div class="comment-actions"><span><i class="far fa-comment"></i> 回复</span>'+
+      '<span><i class="far fa-thumbs-up"></i> '+c.likes+'</span>'+
+      '<span><i class="far fa-comment-dots"></i> '+c.replies+'</span></div>';
+    container.appendChild(item);
+  });
+})();
+</script>
+<!-- ========== 结构化数据 JSON-LD ========== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "《狂飙》中高启强的黑化之路从哪个节点开始？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "高启强早期是菜市场卖鱼的小贩，被唐小龙兄弟欺负。弟弟高启盛偷偷贩毒制毒将高家拖入泥潭，高启强被迫为弟弟擦屁股。真正转折点是认识陈书婷后，借助泰叔的资源和关系从底层鱼贩跃升为白金翰老板。莽村拆迁纠纷中使用暴力手段，彻底褪去老实人外壳。最终成为强盛集团掌舵人，在扫黑除恶中不择手段走向毁灭。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《流浪地球2》的太空电梯场景是怎样拍出来的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "太空电梯由数百名特效艺术家耗时两年完成，实拍阶段使用1:4真实电梯舱体模型，失重过程通过威亚加机械臂模拟，定制粒子流体模拟系统呈现物理感，最终镜头90%由CG合成，实拍元素作为光影参考融入。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《肖申克的救赎》里安迪越狱用了多长时间？海报藏着哪些细节？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "安迪从1948年入狱到1966年越狱历时19年。小锤子藏在挖空的《圣经》内页里，海报遮挡洞口，背面用肥皂水调制的灰泥固定，安迪爬过近600米长排污管迎向自由。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《中国奇谭》的小妖怪故事灵感来自哪里？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "《小妖怪的夏天》灵感来自《西游记》三打白骨精，把小妖当作主角。导演参考《本草纲目》《山海经》设计妖怪形象，借鉴《天书奇谭》气质，还将社畜职场文化投射到妖怪身上。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《绝命毒师》中沃尔特·怀特最后的结局是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "沃尔特被诊断肺癌后为家庭制毒，以海森堡代号发迹并逐渐膨胀。大结局他返回新墨西哥救出杰西，用全自动机枪射杀雅利安兄弟会，最终中枪倒在制毒室内，含笑而死。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《封神第一部》的选角与训练营有何幕后故事？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "乌尔善导演全球海选超15000人，24周训练营包括骑马、武术、古琴等课程。演员同吃同住培养默契，于适苦练骑射完成高难度动作，质子旅原创设定成为影片亮点。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoObject",
+      "name": "《流浪地球2》特效背后的科技密码",
+      "description": "走进太空电梯与行星发动机的制作幕后，看中国科幻如何震撼世界。",
+      "thumbnailUrl": "https://static.cilimao.com/video/liulangdiqiu2.jpg",
+      "uploadDate": "2026-03-18T12:00:00+08:00",
+      "duration": "PT12M30S",
+      "interactionStatistic": { "@type": "InteractionCounter", "interactionType": "WatchAction", "userInteractionCount": 128000 }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "《狂飙》大结局没拍出来的3个暗线",
+      "description": "编剧留下哪些未明说的伏笔？高启强最后的命运真的尘埃落定了吗？",
+      "thumbnailUrl": "https://static.cilimao.com/video/kuangbiao.jpg",
+      "uploadDate": "2026-03-17T10:00:00+08:00",
+      "duration": "PT8M15S",
+      "interactionStatistic": { "@type": "InteractionCounter", "interactionType": "WatchAction", "userInteractionCount": 86000 }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "《沙丘2》汉斯·季默配乐中的声音实验",
+      "description": "用金属水管与沙漠风声创作史诗配乐，季默如何再造听觉奇迹？",
+      "thumbnailUrl": "https://static.cilimao.com/video/shaqiu2.jpg",
+      "uploadDate": "2026-03-16T14:00:00+08:00",
+      "duration": "PT15M20S",
+      "interactionStatistic": { "@type": "InteractionCounter", "interactionType": "WatchAction", "userInteractionCount": 62000 }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "《封神第一部》新人演员筛选训练营全记录",
+      "description": "15000人全球海选，24周魔鬼训练，质子旅的秘密都藏在这里。",
+      "thumbnailUrl": "https://static.cilimao.com/video/fengshen.jpg",
+      "uploadDate": "2026-03-15T09:00:00+08:00",
+      "duration": "PT18M45S",
+      "interactionStatistic": { "@type": "InteractionCounter", "interactionType": "WatchAction", "userInteractionCount": 153000 }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "《绝命毒师》老白是不值得被理解的悲剧吗",
+      "description": "从化学老师到毒枭巨头，海森堡的堕落究竟是生活所迫还是本性暴露？",
+      "thumbnailUrl": "https://static.cilimao.com/video/breakingbad.jpg",
+      "uploadDate": "2026-03-14T08:00:00+08:00",
+      "duration": "PT10M5S",
+      "interactionStatistic": { "@type": "InteractionCounter", "interactionType": "WatchAction", "userInteractionCount": 38500 }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "《中国奇谭》东方美学的当代动画表达",
+      "description": "水墨、剪纸、皮影元素完美融合，看国漫如何用现代方式讲古老故事。",
+      "thumbnailUrl": "https://static.cilimao.com/video/zhongguoqitan.jpg",
+      "uploadDate": "2026-03-13T11:00:00+08:00",
+      "duration": "PT9M32S",
+      "interactionStatistic": { "@type": "InteractionCounter", "interactionType": "WatchAction", "userInteractionCount": 45000 }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "好莱污视频app资源库新增4K蓝光电影专区",
+      "datePublished": "2026-03-18T09:00:00+08:00",
+      "description": "全新4K蓝光专区正式上线，支持HDR高码率版本，影音发烧友可一站式找到高质量片源。",
+      "image": "https://static.cilimao.com/news/4k.jpg"
+    },
+    {
+      "@type": "Article",
+      "headline": "《沙丘2》赤足战士设定引发观众热议",
+      "datePublished": "2026-03-16T15:00:00+08:00",
+      "description": "导演维伦纽瓦为何坚持让弗雷曼人赤足而行？这门沙理学背后隐藏着完整世界观铺垫。",
+      "image": "https://static.cilimao.com/news/shaqiu2-hots.jpg"
+    },
+    {
+      "@type": "Article",
+      "headline": "好莱污视频app搜索算法完成新一轮升级",
+      "datePublished": "2026-03-14T13:00:00+08:00",
+      "description": "本次升级针对影视长尾词与跨语言译名优化，搜索命中率提升23%，结果排序更智能。",
+      "image": "https://static.cilimao.com/news/algorithm.jpg"
+    },
+    {
+      "@type": "Article",
+      "headline": "2026年春季日剧大赏专业推荐片单",
+      "datePublished": "2026-03-11T10:00:00+08:00",
+      "description": "春季档日剧黑马频出，医疗、悬疑、恋爱多题材混战，这份片单帮你高效追剧。",
+      "image": "https://static.cilimao.com/news/spring-jp.jpg"
+    },
+    {
+      "@type": "Article",
+      "headline": "好莱污视频app移动端2.0界面改版预览",
+      "datePublished": "2026-03-08T14:00:00+08:00",
+      "description": "新版本主打沉浸式观影体验，底部导航重构，搜索结果卡片化，操作更顺手。",
+      "image": "https://static.cilimao.com/news/mobile-2.0.jpg"
+    },
+    {
+      "@type": "Article",
+      "headline": "多平台弹幕互动功能内测招募启动",
+      "datePublished": "2026-03-05T11:30:00+08:00",
+      "description": "弹幕功能即将上线，边看剧边吐槽不再孤单。内测名额有限，欢迎抢先体验。",
+      "image": "https://static.cilimao.com/news/danmaku.jpg"
+    }
+  ]
+}
+</script>
+</body>
+</html>
